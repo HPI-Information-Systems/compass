@@ -1,0 +1,46 @@
+# Example config; runs locally without a GPU or LLM server:
+#   python scripts/run_experiment.py experiments/config.yaml
+
+dataset: movies_1
+seed: 0
+# seeds: [0, 1, 2]                # repeats the config per seed
+
+pollution:
+  rate: 0.01
+  mechanisms: [insertion, swap, shift]
+  shift_width: 3
+  shift_offset: 1
+
+embeddings:
+  model: all-MiniLM-L6-v2
+  device: null                    # auto
+  embedding_value_sample: 20      # values per column centroid
+
+# defaults for every sweep variant
+compass:
+  use_profile: true
+  use_embedding: true
+  use_llm: false
+  profile_margin_threshold: -2.5
+  embed_margin_threshold: -2.5
+  top_k: 3                        # candidate columns shown to the LLM
+  # Layer 2: an OpenAI-compatible endpoint, e.g. http://<host>:8000/v1 (see README)
+  llm_model: Qwen/Qwen3.6-27B
+  llm_remote_model: detector-llm
+  llm_base_url: null
+  llm_max_concurrency: 8
+  llm_temperature: 0.0
+  margins_row_fraction: 1.0       # e.g. 0.1 for large tables
+
+raha:
+  labeling_budget: 20
+  algorithms: [PVD, RVD, OD]
+
+detectors: [compass]              # add raha or srfn for the baselines
+save_margins: true                # all-cells margins file (large for big tables)
+
+sweep:
+  - {name: profile_only,  use_profile: true,  use_embedding: false, use_llm: false}
+  - {name: embed_only,    use_profile: false, use_embedding: true,  use_llm: false}
+  - {name: profile_embed, use_profile: true,  use_embedding: true,  use_llm: false}
+# - {name: compass,       use_profile: true,  use_embedding: true,  use_llm: true}

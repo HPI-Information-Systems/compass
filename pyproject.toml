@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compass"
+version = "0.1.0"
+description = "COMPASS: detection of misfielded values in tabular data."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "sentence-transformers>=2.2",
+    "matplotlib>=3.7",
+    "filelock>=3.13",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+raha = [
+    "raha",
+]
+
+[tool.setuptools.packages.find]
+include = ["analysis*", "benchmark*", "detection*", "evaluation*", "experiments*"]
